@@ -179,7 +179,6 @@ body {
 }
 .heart-btn.active svg { fill: #b978b9; }
 
-/* favorites card */
 .fav-wrapper {
   width: 100%;
   max-width: 720px;

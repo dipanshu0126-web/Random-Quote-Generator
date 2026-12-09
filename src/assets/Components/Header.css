@@ -45,3 +45,42 @@ nav ul li a {
     text-decoration: none;
     font-weight: 600
 }
+
+/* Desktop pe three-line button chhupa hua */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: #fff;          /* agar navbar ka text dark hai toh isse #000 kar do */
+  font-size: 28px;
+  cursor: pointer;
+}
+
+/* Phone */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-right {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.9);
+    padding: 16px 24px;
+    z-index: 20;
+  }
+
+  .nav-right.open {
+    display: block;
+  }
+
+  .nav-right ul {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    list-style: none;
+  }
+}
