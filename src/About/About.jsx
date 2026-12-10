@@ -11,7 +11,7 @@ export default function About() {
     <h1>A small place for a good line.</h1>
     <p className='description'>
     Random Quote Generator shows you one quote at a time. Press a button, 
-    get a new one, and read it in English or in Hindi. 
+    get a new one, and read it in English. 
     </p>
     <div className="about-cards">
       <div className='card'>

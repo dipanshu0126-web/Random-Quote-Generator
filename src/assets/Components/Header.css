@@ -49,7 +49,7 @@ nav ul li a {
   display: none;
   background: none;
   border: none;
-  color: #000;          /* agar navbar ka text dark hai toh isse #000 kar do */
+  color: #000;
   font-size: 28px;
   cursor: pointer;
 }
