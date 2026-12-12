@@ -131,7 +131,9 @@ body {
   cursor: not-allowed;
   transform: none;
 }
-
+.buttons .btn {
+  min-width: 110px;
+}
 .red-btn:hover {
     background-color: #b978b9;
     box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.12),

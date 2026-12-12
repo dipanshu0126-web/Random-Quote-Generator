@@ -23,6 +23,8 @@ export default function QuoteCard() {
   const [loading, setLoading] = useState(false);
   const [hasGenerated, setHasGenerated] = useState(false);
   const [history, setHistory] = useState([]);
+  const [copied, setCopied] = useState(false);
+
   const [favorites, setFavorites] = useState(() => {
     try{
       return JSON.parse(localStorage.getItem("favQuotes")) || [];
@@ -71,6 +73,22 @@ export default function QuoteCard() {
     setFavorites((prev) => prev.filter((f) => f.text !== text));
   }
 
+  async function copyQuote(){
+    const textToCopy = `"${quote.text}" - ${quote.author}`;
+    try{
+      await navigator.clipboard.writeText(textToCopy);
+    }catch(err){
+      const temp = document.createElement("textarea");
+      temp.value = textToCopy;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand("copy");
+      document.body.removeChild(temp);
+    }
+
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  }
   return (
     <>
       <section id="Hero">
@@ -140,7 +158,9 @@ export default function QuoteCard() {
           >
           {hasGenerated ? "Generate New" : "Generate"}
           </button>
-          <button className="btn outline-btn">Copy</button>
+          <button className="btn outline-btn" onClick={copyQuote}>
+            {copied ? "Copied!" : "Copy"}
+          </button>
         </div>
         </div>
       </section>
